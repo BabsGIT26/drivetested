@@ -1,13 +1,14 @@
 ---
 import { getCategory } from '../site.config';
 import Illustration from './Illustration.astro';
-interface Props { title: string; description: string; href: string; category: string; date: Date; accent?: string }
-const { title, description, href, category, date, accent } = Astro.props;
+import AmazonPhoto from './AmazonPhoto.astro';
+interface Props { title: string; description: string; href: string; category: string; date: Date; accent?: string; photo?: { image: { url: string; width: number; height: number }; name: string } }
+const { title, description, href, category, date, accent, photo } = Astro.props;
 const cat = getCategory(category);
 const color = accent ?? cat?.color ?? '#2563eb';
 ---
 <article class="a-card card" style={`--cat:${color}`}>
-  <div class="thumb"><Illustration kind={category} accent={color} label="" /></div>
+  <div class="thumb">{photo ? <AmazonPhoto image={photo.image} alt={photo.name} /> : <Illustration kind={category} accent={color} label="" />}</div>
   <div class="inner">
     <p class="eyebrow">{cat?.name}</p>
     <h3><a href={href}>{title}</a></h3>
