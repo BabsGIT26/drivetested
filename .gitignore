@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+# Build-time Amazon prices; regenerated on every build, never committed
+src/data/amazon-prices.json
+.env
+.env.*

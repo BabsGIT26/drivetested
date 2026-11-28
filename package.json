@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "todo": "node scripts/todo.mjs"
+    "todo": "node scripts/todo.mjs",
+    "prebuild": "node scripts/amazon-prefetch.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
