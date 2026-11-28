@@ -1,0 +1,29 @@
+# Triggers a production rebuild of drivetested.com so Amazon prices stay under 24 hours old.
+# The deploy hook URL is stored only in the repo secret VERCEL_DEPLOY_HOOK_URL — never commit it.
+name: Daily rebuild
+
+on:
+  schedule:
+    # 06:00 UTC every day
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel production deploy
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          set +x
+          if [ -z "$HOOK_URL" ]; then
+            echo "Repo secret VERCEL_DEPLOY_HOOK_URL is not set."
+            exit 1
+          fi
+          # Do not print the hook URL or the response body.
+          code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST --fail-with-body "$HOOK_URL") || {
+            echo "Deploy hook request failed with HTTP ${code:-unknown}."
+            exit 1
+          }
+          echo "Deploy hook accepted with HTTP $code."
