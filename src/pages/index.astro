@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import Illustration from '../components/Illustration.astro';
+import AmazonPhoto from '../components/AmazonPhoto.astro';
+import { articlePhoto, categoryPhoto } from '../lib/amazon';
 import PhotoBackdrop from '../components/PhotoBackdrop.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
 import { PHOTOS } from '../lib/photos';
@@ -11,6 +13,7 @@ import { CATEGORIES, SITE } from '../site.config';
 const articles = (await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft))
   .sort((a, b) => +(b.data.updatedDate ?? b.data.pubDate) - +(a.data.updatedDate ?? a.data.pubDate));
 const site = Astro.site ?? new URL(SITE.url);
+const catPhoto = (slug: string) => categoryPhoto(slug, articles);
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -54,7 +57,7 @@ const jsonLd = [
       <h2 id="latest" class="section-title">Latest guides</h2>
       <div class="grid">
         {articles.slice(0, 9).map((a) => (
-          <ArticleCard title={a.data.title} description={a.data.description} href={`/${a.data.category}/${a.data.slug}/`} category={a.data.category} date={a.data.updatedDate ?? a.data.pubDate} />
+          <ArticleCard title={a.data.title} description={a.data.description} href={`/${a.data.category}/${a.data.slug}/`} category={a.data.category} date={a.data.updatedDate ?? a.data.pubDate} photo={articlePhoto(a, articles)} />
         ))}
       </div>
     </section>
@@ -64,7 +67,7 @@ const jsonLd = [
       <ul class="cats">
         {CATEGORIES.map((c) => (
           <li class="cat-tile" style={`--cat:${c.color}`}>
-            <span class="cat-icon"><Illustration kind={c.slug} accent={c.color} label="" /></span>
+            <span class:list={['cat-icon', { photo: catPhoto(c.slug) }]}>{catPhoto(c.slug) ? <AmazonPhoto image={catPhoto(c.slug)!.image} alt="" /> : <Illustration kind={c.slug} accent={c.color} label="" />}</span>
             <span class="cat-text">
               <a href={`/${c.slug}/`}>{c.name}</a>
               <span class="cat-desc">{c.description}</span>
@@ -149,6 +152,7 @@ const jsonLd = [
   }
   .cat-tile:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px rgba(11, 31, 58, .35); }
   .cat-icon { flex: none; width: 5.5rem; border-radius: 10px; overflow: hidden; }
+  .cat-icon.photo { height: 5.5rem; border: 1px solid var(--line); }
   .cat-text { display: flex; flex-direction: column; min-width: 0; }
   .cats a { font-family: var(--font-head); font-weight: 800; text-decoration: none; font-size: 1.05rem; color: var(--text); }
   .cats a::after { content: ''; position: absolute; inset: 0; }
@@ -173,6 +177,7 @@ const jsonLd = [
     .cats { grid-template-columns: repeat(4, 1fr); }
     .cat-tile { flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; border-left: 1px solid var(--line); border-top: 5px solid var(--cat); }
     .cat-icon { width: 100%; border-radius: 0; }
+    .cat-icon.photo { height: auto; aspect-ratio: 16 / 10; border: 0; border-bottom: 1px solid var(--line); }
     .cat-text { padding: 0.85rem 1rem 1rem; }
   }
 </style>
