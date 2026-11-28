@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "trailingSlash": true,
-  "ignoreCommand": "git log -1 --pretty=%B | grep -q '\\[skip deploy\\]'",
+  "ignoreCommand": "sh scripts/vercel-ignore.sh",
   "headers": [
     {
       "source": "/_astro/(.*)",
