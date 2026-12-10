@@ -1,15 +1,11 @@
 ---
 import AmazonButton from './AmazonButton.astro';
-import { scoreTier } from '../lib/score';
 
-interface Product { id: string; name: string; asin?: string; amazonSearch?: string; award?: string; score?: number; specs: { label: string; value: string }[] }
+interface Product { id: string; name: string; asin?: string; amazonSearch?: string; award?: string; specs: { label: string; value: string }[] }
 interface Props { products: Product[]; columns: string[]; caption?: string }
 const { products, columns } = Astro.props;
 const val = (p: Product, label: string) => p.specs.find((s) => s.label === label)?.value ?? '—';
-const hasScore = products.some((p) => typeof p.score === 'number');
-const caption = Astro.props.caption ?? (hasScore
-  ? 'Side-by-side comparison. Score = DriveTested research score out of 10 (not a hands-on rating). Specs are manufacturer-listed unless noted.'
-  : 'Side-by-side comparison (manufacturer-listed specs)');
+const caption = Astro.props.caption ?? 'Side-by-side comparison. Specs are manufacturer-listed unless noted.';
 ---
 <figure class="compare">
   <figcaption class="cap">{caption}</figcaption>
@@ -20,7 +16,6 @@ const caption = Astro.props.caption ?? (hasScore
       <thead>
         <tr>
           <th scope="col">Model</th>
-          {hasScore && <th scope="col" class="score-h">Score</th>}
           {columns.map((c) => <th scope="col">{c}</th>)}
           <th scope="col"><span class="sr-only">Price</span></th>
         </tr>
@@ -31,9 +26,7 @@ const caption = Astro.props.caption ?? (hasScore
             <th scope="row">
               {p.award && <span class="award">{p.award}</span>}
               <a href={`#${p.id}`}>{p.name}</a>
-              {typeof p.score === 'number' && <span class:list={['score-m', 'tier', scoreTier(p.score).cls]}>{p.score.toFixed(1)}/10</span>}
             </th>
-            {hasScore && <td class="score">{typeof p.score === 'number' ? <span class:list={['tier', scoreTier(p.score).cls]}>{p.score.toFixed(1)}</span> : '—'}</td>}
             {columns.map((c) => <td>{val(p, c)}</td>)}
             <td class="cta"><AmazonButton asin={p.asin} search={p.amazonSearch} size="sm" productName={p.name} label={p.asin ? 'Check price' : 'Check fit'} /></td>
           </tr>

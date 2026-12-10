@@ -14,7 +14,7 @@ import { ILLUSTRATION_NOUN } from '../../lib/illustrations';
 import PhotoBackdrop from '../../components/PhotoBackdrop.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import { photoForArticle } from '../../lib/photos';
-import { SITE, getCategory, productAmazonUrl } from '../../site.config';
+import { SITE, getCategory } from '../../site.config';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -70,7 +70,7 @@ const jsonLd: Record<string, unknown>[] = [
     image: [new URL(SITE.ogImage, site).toString()],
     datePublished: d.pubDate.toISOString(),
     dateModified: updated.toISOString(),
-    author: [{ '@type': 'Organization', name: d.author ?? SITE.author, url: new URL('/about/', site).toString() }],
+    author: [{ '@type': 'Person', name: d.author ?? SITE.author, url: new URL('/about/', site).toString() }],
     publisher,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   },
@@ -104,26 +104,6 @@ if (d.faq.length > 0) {
     })),
   });
 }
-// Product + Review markup ONLY when the owner has actually tested and rated the product.
-if (d.handsOnTested) {
-  for (const p of d.products.filter((x) => typeof x.rating === 'number')) {
-    jsonLd.push({
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: p.name,
-      brand: { '@type': 'Brand', name: p.brand },
-      url: productAmazonUrl(p),
-      review: {
-        '@type': 'Review',
-        author: { '@type': 'Organization', name: SITE.name },
-        datePublished: updated.toISOString(),
-        reviewRating: { '@type': 'Rating', ratingValue: p.rating, bestRating: 10, worstRating: 0 },
-        positiveNotes: p.pros.length ? { '@type': 'ItemList', itemListElement: p.pros.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x })) } : undefined,
-        negativeNotes: p.cons.length ? { '@type': 'ItemList', itemListElement: p.cons.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x })) } : undefined,
-      },
-    });
-  }
-}
 ---
 <BaseLayout
   title={d.seoTitle ?? d.title}
@@ -148,7 +128,7 @@ if (d.handsOnTested) {
           <p class="lede">{d.description}</p>
           <p class="byline ui-small">
             By <a href="/about/">{d.author ?? SITE.author}</a> · Updated <time datetime={updated.toISOString()}>{fmt(updated)}</time>
-            · <a href="/how-we-test/">How we test and choose</a>
+            · <a href="/how-we-research/">How we research and choose</a>
           </p>
         </div>
         <div class:list={['head-art', { photo: leadPhoto }]}>

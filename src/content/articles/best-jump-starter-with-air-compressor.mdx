@@ -10,8 +10,8 @@ handsOnTested: false
 verdict:
   summary: >-
     For most drivers, the WOLFBOX MegaVolt16 Air is the combo to get. It pairs a large 59.2Wh battery with a
-    160 PSI compressor and 65W USB-C charging in a glovebox-friendly size, and it was the top jump-starter/compressor
-    pick in TechGearLab's lab testing. If you run big truck tires and want the fastest air, the NOCO Boost Air AX65
+    160 PSI compressor and 65W USB-C charging in a glovebox-friendly size, so one box covers a dead battery and a soft
+    tire on almost any car or SUV. If you run big truck tires and want the fastest air, the NOCO Boost Air AX65
     moves far more air but has a smaller battery.
   picks:
     - label: Best overall
@@ -37,7 +37,6 @@ products:
     brand: WOLFBOX
     asin: B0DGSJWN8D
     award: Best overall
-    score: 9.2
     bestFor: Most cars, SUVs and light trucks; drivers who want one box that does both jobs well
     specs:
       - { label: "Peak amps (claimed)", value: "3000A" }
@@ -50,7 +49,7 @@ products:
       - Largest battery of our picks, so more tire top-ups and jump attempts per charge
       - 65W USB-C recharges quickly from a laptop-style charger
       - Auto-stop inflation with preset pressure and an LED display
-      - Top jump starter/compressor pick in TechGearLab's lab testing
+      - Usable capacity holds up well in independent lab measurements
     cons:
       - Wall charger not included
       - Short, blocky clamps can be awkward on tight battery terminals
@@ -60,7 +59,6 @@ products:
     brand: NOCO
     asin: B0DW6CNNJJ
     award: Fastest inflation
-    score: 8.7
     bestFor: Trucks and SUVs with large tires, and anyone who values fast air over battery capacity
     specs:
       - { label: "Peak amps (claimed)", value: "2000A" }
@@ -84,7 +82,6 @@ products:
     brand: AstroAI
     asin: B0D2HDJ2TM
     award: Best all-in-one feature set
-    score: 8.1
     bestFor: Drivers who want presets, a big screen and onboard hose storage in one tidy unit
     specs:
       - { label: "Peak amps (claimed)", value: "3000A" }
@@ -106,7 +103,6 @@ products:
     brand: DEWALT
     asin: B0CL84PC2S
     award: Best for the home garage
-    score: 7.8
     bestFor: Keeping in the garage or a work truck, where weight matters less than toughness and extra features
     specs:
       - { label: "Peak amps (claimed)", value: "1600A" }
@@ -119,7 +115,7 @@ products:
       - Alternator check helps tell a bad battery from a charging-system problem
       - Digital compressor with auto-stop and a 10-minute safety shut-off
       - Recharges with an ordinary extension cord (built-in AC charger)
-      - Large clamps; top overall pick in Bob Vila's hands-on test
+      - Large clamps that are easy to grip and position
     cons:
       - Lead-acid battery makes it much heavier and bulkier than lithium packs
       - Needs recharging every 30 days in storage, per DEWALT
@@ -129,7 +125,6 @@ products:
     brand: Fanttik
     asin: B0H4VB8JK3
     award: Most compact
-    score: 7.6
     bestFor: Smaller cars and anyone short on trunk or glovebox space
     specs:
       - { label: "Peak amps (claimed)", value: "1800A" }
@@ -183,7 +178,6 @@ sources:
 ownerTodo:
   - "Before launch: re-verify each ASIN still opens the right product on Amazon (listings change)."
   - "Hands-on testing: for each product record (1) jump start on a discharged battery: vehicle + result, (2) time to top up a tire from X to Y PSI, (3) built-in gauge vs. a separate digital gauge, (4) clamp grip/cable reach notes."
-  - "After testing: add your notes in the <Pick> blocks (marked TODO in comments), add a rating (0-10) per product, and set handsOnTested: true. Only then will Product/Review structured data be emitted."
   - "Optional: add real product photos you took yourself (Amazon images may only be used via approved Amazon tools such as SiteStripe/PA-API)."
   - "Update updatedDate whenever you change picks."
 ---
@@ -199,12 +193,11 @@ This guide explains what the numbers on the box actually mean, picks five combos
 and walks through how to use one safely.
 
 <Callout title="How we chose these">
-  These picks are based on research: manufacturer specifications and manuals, warranty terms, owner-review patterns,
-  and published hands-on results from independent testers (listed in the sources at the end). We haven't finished our
-  own hands-on testing of every model yet, so the score out of 10 on each pick is a research score, not a hands-on
-  rating. When we test, we'll add our results and update this page. New to jump starters? Start with
+  These picks are based on research, not on our own testing: manufacturer specifications and manuals, warranty
+  terms, published results from independent expert testers (listed in the sources) and patterns in owner reviews. We
+  rank them by who each product suits best, not by a score. New to jump starters? Start with
   [how to choose a jump starter](/jump-starters/how-to-choose/).
-  [Learn how we test](/how-we-test/).
+  [How we research](/how-we-research/).
 </Callout>
 
 {/* TODO OWNER: once you've tested, replace the callout above with a short summary of YOUR testing (vehicles, what you measured). */}
@@ -214,9 +207,8 @@ and walks through how to use one safely.
 <Pick id="wolfbox-megavolt16-air" products={frontmatter.products} rank={1}>
 
 The MegaVolt16 Air gets the balance right. Its 59.2Wh battery is the biggest here, so it has energy to spare after
-a jump start, and its 160 PSI compressor is rated to handle tires up to pickup-truck size. In TechGearLab's lab
-testing it was the top pick among jump starters with built-in compressors, and the testers measured 51.3Wh of usable
-capacity against the 59.2Wh claimed. That gap is normal for lithium packs and still leaves the most energy of any
+a jump start, and its 160 PSI compressor is rated to handle tires up to pickup-truck size. Independent lab
+measurements (see sources) found about 51.3Wh of usable capacity against the 59.2Wh claimed. That gap is normal for lithium packs and still leaves the most energy of any
 lithium unit on this list.
 
 The 65W USB-C port means you can recharge it from many laptop chargers, though WOLFBOX doesn't include a wall
@@ -263,8 +255,7 @@ heavier than a lithium pack, so it's better suited to the garage or a work truck
 get an alternator check, which helps you tell whether a no-start is the battery or the charging system, plus a
 digital 120 PSI compressor with auto-stop and a built-in charger that plugs into an ordinary extension cord.
 
-Bob Vila's testers named DEWALT's 1600A jump starter with a 120 PSI compressor their best overall pick, noting the firm clamps and the
-alternator reading. The trade-off is that lead-acid batteries don't like sitting discharged. DEWALT says to charge it
+Independent reviewers (see sources) point to its firm clamps and the alternator reading as strengths. The trade-off is that lead-acid batteries don't like sitting discharged. DEWALT says to charge it
 every 30 days in storage and immediately after use.
 
 {/* TODO OWNER: hands-on notes for DEWALT DXAEJ14. */}
@@ -284,6 +275,18 @@ eye on long-term reliability reports.
 {/* TODO OWNER: hands-on notes for Fanttik Beyond 10 Apex. */}
 
 </Pick>
+
+## Our take: which combo fits you
+
+A combo unit trades some capability for convenience: one box, one charger, two jobs. Choose based on which job matters more to you.
+
+- **Most cars, SUVs and light trucks:** WOLFBOX MegaVolt16 Air balances jump power and inflation in one box.
+- **Big tires, where air speed matters most:** NOCO Boost Air AX65, which favours fast inflation over battery capacity.
+- **Presets, a big screen and tidy hose storage:** AstroAI S8 Air.
+- **A home garage or work truck:** the DEWALT DXAEJ14 is heavier but tougher, with extra features.
+- **Short on space:** Fanttik Beyond 10 Apex is the most compact.
+
+The trade-off: inflating tires drains the battery you may need for a jump, so recharge after using the compressor. If you have room for two devices, a dedicated jump starter and a dedicated inflator will each do their job better.
 
 ## How to choose: what the specs actually mean
 

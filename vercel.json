@@ -26,5 +26,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/how-we-test",
+      "destination": "/how-we-research/",
+      "permanent": true
+    },
+    {
+      "source": "/how-we-test/",
+      "destination": "/how-we-research/",
+      "permanent": true
+    }
   ]
 }

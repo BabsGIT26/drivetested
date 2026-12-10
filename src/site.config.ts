@@ -12,14 +12,14 @@ export const SITE = {
   name: 'DriveTested',
   /** Canonical origin. Must match the PRIMARY domain you set in Vercel (www recommended by Vercel). */
   url: 'https://www.drivetested.com',
-  tagline: 'Tested car gear, clearly explained',
+  tagline: 'Car gear research, clearly explained',
   description:
-    'Independent, plain-English buying guides and reviews for car accessories: jump starters, tire inflators, dash cams, floor mats and more.',
+    'Independent, plain-English, research-based buying guides for car accessories: jump starters, tire inflators, dash cams, floor mats and more.',
   locale: 'en_US',
   /** TODO OWNER: set up this mailbox (e.g. Namecheap Private Email or email forwarding) or change it. */
   contactEmail: 'hello@drivetested.com',
   /** TODO OWNER: the name readers see as author / editor. */
-  author: 'The DriveTested Team',
+  author: 'Babacar Diop',
   ogImage: '/og-default.png',
   twitter: '', // optional, e.g. '@drivetested'
 };

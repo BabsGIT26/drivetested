@@ -11,6 +11,7 @@ import PhotoBackdrop from '../../components/PhotoBackdrop.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import { photoForCategory } from '../../lib/photos';
 import { CATEGORIES, SITE } from '../../site.config';
+import { CATEGORY_GUIDES } from '../../lib/category-guides';
 
 export function getStaticPaths() {
   return CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
@@ -19,6 +20,7 @@ const { cat } = Astro.props;
 const articles = (await getCollection('articles', ({ data }) => data.category === cat.slug && (import.meta.env.DEV || !data.draft)))
   .sort((a, b) => +(b.data.updatedDate ?? b.data.pubDate) - +(a.data.updatedDate ?? a.data.pubDate));
 const heroPhoto = photoForCategory(cat.slug);
+const guide = CATEGORY_GUIDES[cat.slug] ?? [];
 const bannerPhoto = categoryPhoto(cat.slug, articles);
 const site = Astro.site ?? new URL(SITE.url);
 const url = new URL(Astro.url.pathname, site).toString();
@@ -62,9 +64,21 @@ const jsonLd = [
       </div>
     ) : (
       <div class="empty card">
-        <p><strong>New guides are on the way.</strong> We're researching and testing {cat.name.toLowerCase()} now.</p>
+        <p><strong>New guides are on the way.</strong> We're researching {cat.name.toLowerCase()} now.</p>
         <p class="ui-small">In the meantime, see <a href="/jump-starters/best-with-air-compressor/">the best portable jump starters with air compressors</a>.</p>
       </div>
+    )}
+    {guide.length > 0 && (
+      <section class="hub-guide prose" aria-label={cat.name + ' buying advice'}>
+        {guide.map((sec) => (
+          <>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs?.map((t) => <p>{t}</p>)}
+            {sec.bullets && <ul>{sec.bullets.map((t) => <li>{t}</li>)}</ul>}
+          </>
+        ))}
+        <p class="ui-small muted">This advice is based on research: manufacturer specifications, published expert tests and owner reviews. See <a href="/how-we-research/">how we research</a>.</p>
+      </section>
     )}
   </div>
 </BaseLayout>
@@ -106,6 +120,8 @@ const jsonLd = [
   .grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.5rem; }
   .empty { padding: 1.5rem; margin-top: 1.5rem; max-width: var(--measure); }
   .empty p { margin: 0 0 0.5rem; }
+  .hub-guide { max-width: var(--measure); margin: 2.5rem 0 1rem; }
+  .hub-guide h2 { margin-top: 1.75rem; }
   @media (min-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 </style>

@@ -4,11 +4,11 @@ import Illustration from './Illustration.astro';
 import AmazonPhoto from './AmazonPhoto.astro';
 import { amazonInfo, AMAZON_PRICE_DISCLAIMER } from '../lib/amazon';
 import { PICK_ACCENTS, ILLUSTRATION_NOUN } from '../lib/illustrations';
-import { scoreTier, awardTone } from '../lib/score';
+import { awardTone } from '../lib/score';
 
 interface Props {
   product: {
-    id: string; name: string; brand: string; asin?: string; amazonSearch?: string; award?: string; bestFor: string; score?: number;
+    id: string; name: string; brand: string; asin?: string; amazonSearch?: string; award?: string; bestFor: string;
     specs?: { label: string; value: string }[]; pros?: string[]; cons?: string[]; image?: string; imageAlt?: string;
   };
   rank?: number;
@@ -19,7 +19,6 @@ const kind = Astro.url.pathname.split('/').filter(Boolean)[0] ?? 'vehicle-guides
 const idx = rank ? rank - 1 : [...p.id].reduce((a, c) => a + c.charCodeAt(0), 0);
 const accent = PICK_ACCENTS[idx % PICK_ACCENTS.length];
 const noun = (ILLUSTRATION_NOUN as Record<string, string>)[kind] ?? 'the product type';
-const tier = typeof p.score === 'number' ? scoreTier(p.score) : undefined;
 const tone = awardTone(p.award);
 const info = amazonInfo(p.asin);
 const photo = info?.image;
@@ -30,7 +29,7 @@ const photo = info?.image;
       {p.award && photo && <span class:list={['ribbon', 'flat', `r-${tone}`]}>{rank ? <b>#{rank}</b> : null}{p.award}</span>}
       <figure class:list={['media', { amz: photo }]}>
         {photo ? (
-          <AmazonPhoto image={photo} alt={p.imageAlt ?? info?.title ?? p.name} />
+          <AmazonPhoto image={photo} alt={p.imageAlt ?? p.name} />
         ) : p.image ? (
           <img src={p.image} alt={p.imageAlt ?? p.name} loading="lazy" decoding="async" width="640" height="400" />
         ) : (
@@ -43,15 +42,6 @@ const photo = info?.image;
     <header>
       {p.award && <p class="eyebrow sr-only">{rank ? `${rank}. ` : ''}{p.award}</p>}
       <h3>{p.name}</h3>
-      {typeof p.score === 'number' && tier && (
-        <div class="score" title="DriveTested research score: based on published test results, specs, warranty and owner reviews. Not a hands-on rating.">
-          <p class="score-line">
-            <span class:list={['score-badge', tier.cls]}>{p.score.toFixed(1)}<small>/10</small></span>
-            <span class="score-meta"><strong class:list={['tier-word', tier.cls]}>{tier.label}</strong><span class="score-label">DriveTested score (research-based)</span></span>
-          </p>
-          <span class:list={['meter', tier.cls]} aria-hidden="true"><span style={`width:${Math.max(0, Math.min(100, p.score * 10))}%`}></span></span>
-        </div>
-      )}
       <p class="best-for ui-small"><strong>Best for:</strong> {p.bestFor}</p>
     </header>
   </div>

@@ -1,8 +1,7 @@
 ---
 import AmazonButton from './AmazonButton.astro';
-import { scoreTier } from '../lib/score';
 
-interface Pick { label: string; product: { id: string; name: string; asin?: string; amazonSearch?: string; score?: number } }
+interface Pick { label: string; product: { id: string; name: string; asin?: string; amazonSearch?: string } }
 interface Props { summary: string; picks: Pick[] }
 const { summary, picks } = Astro.props;
 ---
@@ -16,7 +15,6 @@ const { summary, picks } = Astro.props;
         <li>
           <div class="pick-text">
             <span class="label">{p.label}</span>
-            {typeof p.product.score === 'number' && <span class:list={['tier', 'sc', scoreTier(p.product.score).cls]}>{p.product.score.toFixed(1)}/10</span>}
             <a class="name" href={`#${p.product.id}`}>{p.product.name}</a>
           </div>
           <AmazonButton asin={p.product.asin} search={p.product.amazonSearch} size="sm" productName={p.product.name} />
