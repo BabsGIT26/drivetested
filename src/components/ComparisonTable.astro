@@ -1,6 +1,4 @@
 ---
-import AmazonButton from './AmazonButton.astro';
-
 interface Product { id: string; name: string; asin?: string; amazonSearch?: string; award?: string; specs: { label: string; value: string }[] }
 interface Props { products: Product[]; columns: string[]; caption?: string }
 const { products, columns } = Astro.props;
@@ -17,7 +15,6 @@ const caption = Astro.props.caption ?? 'Side-by-side comparison. Specs are manuf
         <tr>
           <th scope="col">Model</th>
           {columns.map((c) => <th scope="col">{c}</th>)}
-          <th scope="col"><span class="sr-only">Price</span></th>
         </tr>
       </thead>
       <tbody>
@@ -28,7 +25,6 @@ const caption = Astro.props.caption ?? 'Side-by-side comparison. Specs are manuf
               <a href={`#${p.id}`}>{p.name}</a>
             </th>
             {columns.map((c) => <td>{val(p, c)}</td>)}
-            <td class="cta"><AmazonButton asin={p.asin} search={p.amazonSearch} size="sm" productName={p.name} label={p.asin ? 'Check price' : 'Check fit'} /></td>
           </tr>
         ))}
       </tbody>
