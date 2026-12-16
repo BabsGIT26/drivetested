@@ -3,20 +3,13 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { CATEGORY_SLUGS } from './site.config';
 
-const product = z
-  .object({
+const product = z.object({
   /** Stable id used to reference the product inside the article body. */
   id: z.string(),
   name: z.string(),
   brand: z.string(),
-  /** Amazon ASIN. The affiliate tag is added automatically from site.config.ts. */
+  /** Used only to look up the product photo in src/data/amazon-images.json. Affiliate links come from src/data/aliexpress-links.json. */
   asin: z.string().regex(/^[A-Z0-9]{10}$/, 'ASIN must be 10 uppercase letters/digits').optional(),
-  /**
-   * For vehicle-specific products (custom floor liners, custom seat covers) where every vehicle has its own ASIN:
-   * an Amazon search query. The button then links to a tagged Amazon search so readers can pick their exact vehicle.
-   * Provide either `asin` or `amazonSearch`.
-   */
-  amazonSearch: z.string().optional(),
   /** Short award label, e.g. "Best overall". */
   award: z.string().optional(),
   bestFor: z.string(),
@@ -25,14 +18,12 @@ const product = z
   pros: z.array(z.string()).default([]),
   cons: z.array(z.string()).default([]),
   /**
-   * Optional real product image URL (e.g. from Amazon SiteStripe / PA-API image links, which are allowed under the
-   * Associates agreement). When empty, the card shows an original category illustration instead.
+   * Optional real product image URL . When empty, the card shows an original category illustration instead.
    */
   image: z.string().optional(),
   /** Alt text for `image` (defaults to the product name). */
   imageAlt: z.string().optional(),
-  })
-  .refine((p) => Boolean(p.asin || p.amazonSearch), { message: 'Each product needs an asin or an amazonSearch query' });
+});
 
 const articles = defineCollection({
   loader: glob({ base: './src/content/articles', pattern: '**/*.{md,mdx}' }),

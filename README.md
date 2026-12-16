@@ -7,7 +7,7 @@ Clean, minimal design built for conversion. No client-side JavaScript framework;
 
 | What | Where |
 | --- | --- |
-| Amazon Associates tag (set once, used for every Amazon link) | `src/site.config.ts` → `AMAZON_TAG` (currently `drivetested-20`) |
+| AliExpress product links (one file, keyed by product id) | `src/data/aliexpress-links.json`, read through `src/lib/aliexpress.ts` (affiliate conversion hook: `toAffiliateUrl()`) |
 | Site URL, name, contact email, author | `src/site.config.ts` → `SITE` |
 | Categories / navigation | `src/site.config.ts` → `CATEGORIES` |
 | Articles (Markdown / MDX) | `src/content/articles/` |
@@ -87,8 +87,7 @@ once the records verify.
 ### 6. After launch
 - Submit `https://www.drivetested.com/sitemap-index.xml` in [Google Search Console](https://search.google.com/search-console)
   (verify ownership with the DNS TXT record method in Namecheap).
-- In Amazon Associates Central, add `https://www.drivetested.com` to your account's website list
-  (**Account Settings → Edit Your Website and Mobile App List**) and confirm `drivetested-20` exists under **Manage Tracking IDs**.
+- In AliExpress Portals, add `https://www.drivetested.com` as your site and create a tracking ID.
 
 ## Writing new articles
 
@@ -114,7 +113,8 @@ products:
   - id: some-id
     name: Brand Model
     brand: Brand
-    asin: B0XXXXXXXX            # 10-character Amazon ASIN; tag is added automatically
+    asin: B0XXXXXXXX            # optional, only used to look up the product photo
+                                # the AliExpress link goes in src/data/aliexpress-links.json under this product's id
     award: Best overall
     bestFor: Who it's for
     specs: [{ label: "Max pressure", value: "150 PSI" }]   # quote values that contain commas
@@ -137,17 +137,17 @@ Your write-up for this product.
 {/* Comments like this are stripped from the public page. Use them for TODO notes. */}
 ```
 
-For a one-off Amazon link inside text, use `<AmazonButton asin="B0XXXXXXXX" />`
-(`import AmazonButton from '../../components/AmazonButton.astro'`). Every affiliate link gets
+For a one-off affiliate link inside text, use `<AliExpressButton productId="some-id" />`
+(`import AliExpressButton from '../../components/AliExpressButton.astro'`). Every affiliate link gets
 `rel="sponsored nofollow noopener"` and opens in a new tab.
 
 ## Honesty and compliance rules built in
-- **No prices on pages.** Amazon prices change constantly; the red **Check price on Amazon** button is the only price touchpoint.
+- **No prices on pages.** Prices change constantly; the red **Check price on AliExpress** button is the only price touchpoint.
 - **Disclosure** appears under each article title, before the first affiliate link, plus in the footer and on `/affiliate-disclosure/`,
-  with Amazon's required statement: *"As an Amazon Associate I earn from qualifying purchases."*
+  with this statement: *"As an AliExpress affiliate, we may earn a commission from qualifying purchases made through links on this site, at no extra cost to you."*
 - **Structured data:** Article, BreadcrumbList and ItemList are always emitted. Product/Review markup is emitted **only** when
   an article has `handsOnTested: true` and a product has a `rating`, so the site never claims reviews it hasn't done.
-- **Images:** don't hotlink or download Amazon product photos. Use your own photos, or Amazon's approved tools (SiteStripe / Product Advertising API).
+- **Images:** use your own photos or images you have the right to use.
 - Run `npm run todo` before launch to see everything still marked for you to confirm.
 
 ## SEO features

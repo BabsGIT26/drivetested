@@ -1,6 +1,6 @@
 ---
 
-interface Pick { label: string; product: { id: string; name: string; asin?: string; amazonSearch?: string } }
+interface Pick { label: string; product: { id: string; name: string } }
 interface Props { summary: string; picks: Pick[] }
 const { summary, picks } = Astro.props;
 ---

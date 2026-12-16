@@ -1,0 +1,205 @@
+{
+  "_readme": "All AliExpress links for the site. Keyed by product id from the article frontmatter. url null = no genuine same-model AliExpress listing (no button is shown). To switch to affiliate tracking links later, change toAffiliateUrl() in src/lib/aliexpress.ts or regenerate the url values here.",
+  "products": {
+    "chemical-guys-16-piece": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "adams-essential-wash-kit": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "meguiars-complete-car-care": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "chemical-guys-14-piece": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "griots-garage-starter": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "meguiars-classic-wash-wax": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "tuxmat": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "weathertech-floorliner": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "husky-weatherbeater": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "3d-maxpider-kagu": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "smartliner": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "motor-trend-flextough": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "covercraft-carhartt-seatsaver": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "caltrend-neosupreme": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "kurgo-rover-hammock": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "inch-empire-linen": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "car-pass-faux-leather": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "fh-group-full-set": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "viofo-a229-pro-2ch": {
+      "url": "https://www.aliexpress.com/item/1005006107882987.html",
+      "store": "VIOFO Official Store",
+      "official": true,
+      "note": "Listing defaults to the 1-channel option; reader must pick 2-channel.",
+      "sold": "1,000+",
+      "rating": "4.8 (105 reviews)"
+    },
+    "vantrue-n4-pro-s": {
+      "url": "https://www.aliexpress.com/item/1005010016430581.html",
+      "store": "VANTRUE Official Store",
+      "official": true,
+      "note": "Alternate: 1005009447073730 (VANTRUE Brand Store).",
+      "sold": "180",
+      "rating": "4.8 (23 reviews)"
+    },
+    "wolfbox-megavolt16-air": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "noco-boost-air-ax65": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "astroai-s8-air": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "dewalt-dxaej14": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "fanttik-beyond-10-apex": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "wolfbox-megavolt24": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "noco-gbx155": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "hulkman-alpha85s": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "noco-gb40": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "gooloo-gp2000": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "clore-jnc770r": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "slime-40086-pro-power": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "gooloo-gt160-dual": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "milwaukee-m18-2848-20": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "viair-88p": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "avid-power-20v": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "astroai-l4": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "thule-go-box-large": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "fortem-trunk-organizer": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "drive-trunk-organizer": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "greenmade-instacrate": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "tidify-front-seat-organizer": {
+      "url": null,
+      "note": "NO MATCH: no genuine same-model listing from the brand or an authorized seller found"
+    },
+    "70mai-t800": {
+      "url": "https://www.aliexpress.com/item/1005008263175301.html",
+      "store": "70mai Official Store",
+      "official": true,
+      "sold": "450",
+      "rating": "4.6",
+      "note": "Listing titled 'Front Rear Interior'. Earlier candidate listing may default to the front-and-interior set. Check the chosen SKU is the 3-channel front+rear+interior set."
+    },
+    "70mai-f800": {
+      "url": "https://www.aliexpress.com/item/1005008238681746.html",
+      "store": "70mai Official Store",
+      "official": true,
+      "sold": "1,000+",
+      "rating": "4.8 (267 reviews)",
+      "note": "Listing title: 70mai F800 Dash Cam 4K+4K+1K+1K 4-CH."
+    },
+    "70mai-a900-ultra": {
+      "url": "https://www.aliexpress.com/item/1005008471620786.html",
+      "store": "70mai Official Store",
+      "official": true,
+      "sold": "700+",
+      "rating": "4.9 (89 reviews)",
+      "note": "Listing title: 70mai A900 Ultra Set Dash Cam 4K+4K. Confirm the chosen SKU includes the rear camera."
+    }
+  }
+}

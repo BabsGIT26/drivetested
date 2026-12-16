@@ -1,53 +1,24 @@
 /**
- * Amazon product photos and prices, read at build time from the files written by scripts/amazon-prefetch.mjs.
+ * Product photos, read at build time from src/data/amazon-images.json (written by scripts/amazon-prefetch.mjs).
  * - Photos are hotlinked from m.media-amazon.com and are never copied, cropped or covered with text.
- * - A price is returned only when it was fetched less than 24 hours ago, with its "as of" time.
- * - With no data (API down, ASIN unavailable, no credentials) everything returns undefined and the
+ * - Prices are never shown. With no photo data everything returns undefined and the
  *   pages fall back to their illustrations.
  */
-const files = import.meta.glob('../data/amazon-*.json', { eager: true, import: 'default' }) as Record<string, any>;
+const files = import.meta.glob('../data/amazon-images.json', { eager: true, import: 'default' }) as Record<string, any>;
 const imageItems: Record<string, { title?: string | null; image?: { url: string; width: number; height: number } }> =
   files['../data/amazon-images.json']?.items ?? {};
-const priceItems: Record<string, { price: string; availability?: string | null; fetchedAt: string }> =
-  files['../data/amazon-prices.json']?.items ?? {};
-
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-export const AMAZON_PRICE_DISCLAIMER =
-  'Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon.com at the time of purchase will apply to the purchase of this product.';
 
 export interface AmazonInfo {
   asin: string;
   title?: string | null;
   image?: { url: string; width: number; height: number };
-  /** Display price, only when fresher than 24 hours. */
-  price?: string;
-  /** ISO time the price was fetched. */
-  asOf?: string;
-  /** e.g. "Nov 28, 2026, 11:41 AM UTC" */
-  asOfLabel?: string;
-}
-
-export function formatAsOf(iso: string): string {
-  return (
-    new Date(iso).toLocaleString('en-US', {
-      month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC',
-    }) + ' UTC'
-  );
 }
 
 export function amazonInfo(asin?: string): AmazonInfo | undefined {
   if (!asin) return undefined;
   const img = imageItems[asin];
-  const pr = priceItems[asin];
-  const fresh = pr && Date.now() - Date.parse(pr.fetchedAt) < DAY_MS && (!pr.availability || pr.availability === 'IN_STOCK');
-  if (!img?.image && !fresh) return undefined;
-  return {
-    asin,
-    title: img?.title,
-    image: img?.image,
-    ...(fresh ? { price: pr.price, asOf: pr.fetchedAt, asOfLabel: formatAsOf(pr.fetchedAt) } : {}),
-  };
+  if (!img?.image) return undefined;
+  return { asin, title: img.title, image: img.image };
 }
 
 interface ProductLike { id: string; name: string; asin?: string }

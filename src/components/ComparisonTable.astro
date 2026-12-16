@@ -1,5 +1,5 @@
 ---
-interface Product { id: string; name: string; asin?: string; amazonSearch?: string; award?: string; specs: { label: string; value: string }[] }
+interface Product { id: string; name: string; award?: string; specs: { label: string; value: string }[] }
 interface Props { products: Product[]; columns: string[]; caption?: string }
 const { products, columns } = Astro.props;
 const val = (p: Product, label: string) => p.specs.find((s) => s.label === label)?.value ?? '—';

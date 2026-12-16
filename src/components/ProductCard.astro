@@ -1,14 +1,15 @@
 ---
-import AmazonButton from './AmazonButton.astro';
+import AliExpressButton from './AliExpressButton.astro';
 import Illustration from './Illustration.astro';
 import AmazonPhoto from './AmazonPhoto.astro';
-import { amazonInfo, AMAZON_PRICE_DISCLAIMER } from '../lib/amazon';
+import { amazonInfo } from '../lib/amazon';
+import { aliexpressLink } from '../lib/aliexpress';
 import { PICK_ACCENTS, ILLUSTRATION_NOUN } from '../lib/illustrations';
 import { awardTone } from '../lib/score';
 
 interface Props {
   product: {
-    id: string; name: string; brand: string; asin?: string; amazonSearch?: string; award?: string; bestFor: string;
+    id: string; name: string; brand: string; asin?: string; award?: string; bestFor: string;
     specs?: { label: string; value: string }[]; pros?: string[]; cons?: string[]; image?: string; imageAlt?: string;
   };
   rank?: number;
@@ -22,6 +23,7 @@ const noun = (ILLUSTRATION_NOUN as Record<string, string>)[kind] ?? 'the product
 const tone = awardTone(p.award);
 const info = amazonInfo(p.asin);
 const photo = info?.image;
+const ae = aliexpressLink(p.id);
 ---
 <article class="product card" id={p.id} style={`--pick:${accent}`}>
   <div class="top">
@@ -66,14 +68,8 @@ const photo = info?.image;
   </div>
   <div class="body"><slot /></div>
   <div class="cta-row">
-    {info?.price && info.asOf && (
-      <div class="amz-price" data-fetched={info.asOf}>
-        <p class="price-line"><strong class="price">{info.price}</strong> <span class="asof">on Amazon as of {info.asOfLabel}</span></p>
-        <p class="price-note">{AMAZON_PRICE_DISCLAIMER}</p>
-      </div>
-    )}
-    <AmazonButton asin={p.asin} search={p.amazonSearch} productName={p.name} />
-    {!p.asin && p.amazonSearch && <p class="fit-note ui-small">Vehicle-specific: choose your exact year, make and model on Amazon and confirm the fit before you buy.</p>}
+    <AliExpressButton productId={p.id} productName={p.name} />
+    {ae?.url && ae.vehicleSpecific && <p class="fit-note ui-small">Vehicle-specific: choose your exact year, make and model on the listing and confirm the fit before you buy.</p>}
   </div>
 </article>
 <style>
@@ -148,13 +144,13 @@ const photo = info?.image;
   .cons li::before { content: '\2212'; color: #c2410c; }
   .body :global(p) { margin: 0.75rem 0; }
   .cta-row { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-  .cta-row :global(.amz-btn) { width: 100%; min-height: 52px; font-size: 1.04rem; }
+  .cta-row :global(.ae-btn) { width: 100%; min-height: 52px; font-size: 1.04rem; }
   @media (min-width: 640px) {
     .product { padding: 1.5rem; }
     .top { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: start; gap: 1.25rem; }
     .pc { grid-template-columns: 1fr 1fr; }
     .cta-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .cta-row :global(.amz-btn) { width: auto; min-width: 16rem; }
+    .cta-row :global(.ae-btn) { width: auto; min-width: 16rem; }
     .fit-note { margin: 0; flex: 1 1 14rem; }
   }
 </style>

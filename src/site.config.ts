@@ -1,12 +1,7 @@
 /**
- * DriveTested.com — central site settings.
- *
- * ─────────────────────────────────────────────────────────────
- *  Set your Amazon Associates tracking ID ONCE, right here.
- *  Every Amazon button and link on the site is built from it.
- * ─────────────────────────────────────────────────────────────
+ * DriveTested.com: central site settings.
+ * AliExpress product links live in src/data/aliexpress-links.json (read through src/lib/aliexpress.ts).
  */
-export const AMAZON_TAG = 'drivetested-20'; // Your Amazon Associates tracking ID. Confirm it exists in Associates Central > Manage Tracking IDs.
 
 export const SITE = {
   name: 'DriveTested',
@@ -23,44 +18,6 @@ export const SITE = {
   ogImage: '/og-default.png',
   twitter: '', // optional, e.g. '@drivetested'
 };
-
-/** Amazon marketplace host. Change only if you join a different Amazon store (e.g. amazon.co.uk). */
-export const AMAZON_HOST = 'https://www.amazon.com';
-
-/** Build a tagged Amazon product link from an ASIN. */
-export function amazonUrl(asin: string): string {
-  const url = new URL(`/dp/${encodeURIComponent(asin)}/`, AMAZON_HOST);
-  url.searchParams.set('tag', AMAZON_TAG);
-  return url.toString();
-}
-
-/** Build a tagged Amazon search link (used for vehicle-specific products that have one ASIN per vehicle). */
-export function amazonSearchUrl(query: string): string {
-  const url = new URL('/s', AMAZON_HOST);
-  url.searchParams.set('k', query);
-  url.searchParams.set('tag', AMAZON_TAG);
-  return url.toString();
-}
-
-/** Tagged Amazon link for a product: its ASIN page, or a search when the product is vehicle-specific. */
-export function productAmazonUrl(p: { asin?: string; amazonSearch?: string }): string {
-  if (p.asin) return amazonUrl(p.asin);
-  if (p.amazonSearch) return amazonSearchUrl(p.amazonSearch);
-  return AMAZON_HOST;
-}
-
-/** Add the Associates tag to any Amazon URL (keeps other params; replaces an existing tag). */
-export function tagAmazonUrl(href: string): string {
-  try {
-    const url = new URL(href);
-    if (!/(^|\.)amazon\.[a-z.]+$/i.test(url.hostname) && url.hostname !== 'amzn.to') return href;
-    if (url.hostname === 'amzn.to') return href; // short links carry their own tag
-    url.searchParams.set('tag', AMAZON_TAG);
-    return url.toString();
-  } catch {
-    return href;
-  }
-}
 
 export const CATEGORIES = [
   {

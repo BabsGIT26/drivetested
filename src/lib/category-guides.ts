@@ -147,7 +147,7 @@ export const CATEGORY_GUIDES: Record<string, HubSection[]> = {
         'Know your exact year, make, model, body style and trim. Hybrids, EVs and AWD versions often have different floor shapes.',
         'Note your seating: a second-row bench and captain\'s chairs need different rear liners.',
         'Check what is included: some listings cover only the first row, others include the second row or cargo area.',
-        'Use the brand\'s vehicle selector or Amazon\'s fit check, and read the listing notes about which rows and which build dates are covered.',
+        'Use the brand\'s vehicle selector or the listing\'s fit check, and read the listing notes about which rows and which build dates are covered.',
       ],
     },
     {
