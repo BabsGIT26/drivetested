@@ -13,8 +13,8 @@ export const SITE = {
   locale: 'en_US',
   /** TODO OWNER: set up this mailbox (e.g. Namecheap Private Email or email forwarding) or change it. */
   contactEmail: 'hello@drivetested.com',
-  /** TODO OWNER: the name readers see as author / editor. */
-  author: 'Babacar Diop',
+  /** Name readers see as author / editor (the site's editorial team, no personal name). */
+  author: 'DriveTested Editorial Team',
   ogImage: '/og-default.png',
   twitter: '', // optional, e.g. '@drivetested'
 };
