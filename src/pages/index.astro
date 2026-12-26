@@ -31,7 +31,7 @@ const jsonLd = [
   },
 ];
 ---
-<BaseLayout title={`${SITE.name}: ${SITE.tagline}`} description={SITE.description} jsonLd={jsonLd} preloadPhoto={PHOTOS.home.name}>
+<BaseLayout title={`Car Accessory Buying Guides: Tire Inflators, Dash Cams, Scanners | ${SITE.name}`} description={SITE.description} jsonLd={jsonLd} preloadPhoto={PHOTOS.home.name}>
   <section class="hero">
     <PhotoBackdrop photo={PHOTOS.home} position="62% 55%" />
     <div class="shade" aria-hidden="true"></div>
@@ -39,7 +39,7 @@ const jsonLd = [
       <div class="hero-text">
         <p class="kicker">Car accessory buying guides</p>
         <h1>The right car gear,<br /><span class="hl">clearly explained.</span></h1>
-        <p class="lede">Straight answers on jump starters, tire inflators, dash cams, floor mats and the rest of the gear that keeps your car ready. What the specs mean, what to skip, and which one to buy.</p>
+        <p class="lede">Straight answers on tire inflators, jump starters, dash cams, OBD2 scanners, CarPlay screens and the rest of the gear that keeps your car ready. What the specs mean, what to skip, and which one to buy.</p>
         <div class="hero-cta">
           <a class="btn-primary ui" href="/dash-cams/best-front-and-rear/">Best front and rear dash cams <span aria-hidden="true">→</span></a>
           <span class="links">
@@ -60,6 +60,20 @@ const jsonLd = [
           <ArticleCard title={a.data.title} description={a.data.description} href={`/${a.data.category}/${a.data.slug}/`} category={a.data.category} date={a.data.updatedDate ?? a.data.pubDate} photo={articlePhoto(a, articles)} />
         ))}
       </div>
+    </section>
+
+    <section aria-labelledby="popular">
+      <h2 id="popular" class="section-title">Popular and new guides</h2>
+      <ul class="popular">
+        <li><a href="/tire-inflators/best-tire-inflators/">Best portable tire inflators</a></li>
+        <li><a href="/jump-starters/best-with-air-compressor/">Best jump starter with air compressor</a></li>
+        <li><a href="/organization/best-trunk-organizers/">Best car trunk organizers</a></li>
+        <li><a href="/detailing/best-detailing-kits/">Best car detailing kits</a></li>
+        <li><a href="/dash-cams/best-front-and-rear/">Best front and rear dash cams</a></li>
+        <li><a href="/dash-cams/best-3-channel-dash-cams/">Best 3-channel dash cams for rideshare</a></li>
+        <li><a href="/obd2-scanners/best-bidirectional-obd2-scanners/">Best bi-directional OBD2 scanners</a></li>
+        <li><a href="/carplay/best-wireless-carplay-screens/">Best wireless CarPlay screens and AI boxes</a></li>
+      </ul>
     </section>
 
     <section aria-labelledby="browse">
@@ -158,6 +172,13 @@ const jsonLd = [
   .cats a::after { content: ''; position: absolute; inset: 0; }
   .cat-tile:hover a { text-decoration: underline; text-decoration-color: var(--cat); }
   .cat-desc { margin: 0.2rem 0 0; font-size: 0.95rem; line-height: 1.4; color: var(--steel); }
+  .popular { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .popular a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 0.95rem;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    font-family: var(--font-head); font-weight: 650; font-size: 0.95rem; text-decoration: none; color: var(--text);
+  }
+  .popular a:hover { border-color: var(--blue); text-decoration: underline; }
   .promise {
     margin-top: 3rem; padding: clamp(1.25rem, 3vw, 2rem);
     background: linear-gradient(135deg, var(--blue-50), #fff 60%, var(--amber-50)); border-top: 4px solid var(--blue);

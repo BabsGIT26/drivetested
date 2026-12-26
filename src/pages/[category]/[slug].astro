@@ -39,10 +39,17 @@ const byId = (id: string) => {
   return p;
 };
 const picks = d.verdict?.picks.map((pk) => ({ label: pk.label, product: byId(pk.productId) })) ?? [];
-const related = all
+const byFreshness = (a: CollectionEntry<'articles'>, b: CollectionEntry<'articles'>) =>
+  +(b.data.updatedDate ?? b.data.pubDate) - +(a.data.updatedDate ?? a.data.pubDate);
+const sameCategory = all
   .filter((a) => a.data.category === d.category && a.id !== entry.id)
-  .sort((a, b) => +(b.data.updatedDate ?? b.data.pubDate) - +(a.data.updatedDate ?? a.data.pubDate))
-  .slice(0, 3);
+  .sort(byFreshness);
+// Fill up to 3 recommendations with guides from other categories so every guide links onward.
+const otherCategories = all
+  .filter((a) => a.data.category !== d.category && a.id !== entry.id)
+  .sort(byFreshness);
+const related = [...sameCategory, ...otherCategories].slice(0, 3);
+const relatedTitle = sameCategory.length >= 3 ? `More in ${cat.name}` : 'More buying guides';
 
 // "On this page" links: product picks, the article's H2s, then FAQ and sources.
 const tocPicks = d.verdict && d.products.length > 1 ? d.products.map((p) => ({ id: p.id, text: p.name })) : [];
@@ -177,7 +184,7 @@ if (d.faq.length > 0) {
           {d.sources.length > 0 && (
             <section class="sources measure" aria-labelledby="sources-title">
               <h2 id="sources-title">Sources</h2>
-              <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ul>
+              <ul>{d.sources.map((s) => <li><a href={s.url} rel={s.url.includes("aliexpress.") ? "sponsored nofollow noopener" : "noopener"} target="_blank">{s.title}</a></li>)}</ul>
             </section>
           )}
         </div>
@@ -201,7 +208,7 @@ if (d.faq.length > 0) {
 
     {related.length > 0 && (
       <section class="related" aria-labelledby="related-title">
-        <h2 id="related-title">More in {cat.name}</h2>
+        <h2 id="related-title">{relatedTitle}</h2>
         <div class="grid">
           {related.map((r) => (
             <ArticleCard title={r.data.title} description={r.data.description} href={`/${r.data.category}/${r.data.slug}/`} category={r.data.category} date={r.data.updatedDate ?? r.data.pubDate} photo={articlePhoto(r, all)} />

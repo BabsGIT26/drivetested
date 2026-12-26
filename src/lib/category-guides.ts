@@ -289,4 +289,46 @@ export const CATEGORY_GUIDES: Record<string, HubSection[]> = {
       ],
     },
   ],
+  'obd2-scanners': [
+    {
+      heading: 'Code reader or bi-directional scanner?',
+      paragraphs: [
+        'A basic code reader plugs into the OBD2 port and reads and clears check-engine codes. A bi-directional scanner goes further: it talks to every module in the car, including ABS, airbags, transmission and body electronics, and it can command parts to act. That means switching on a cooling fan, cycling ABS valves during a brake bleed, or running a window motor, which is how you confirm a repair instead of guessing.',
+      ],
+    },
+    {
+      heading: 'What to check before you buy',
+      bullets: [
+        'Vehicle coverage: check the maker\'s coverage list for your make, model and year, especially for European and Asian brands.',
+        'Service functions: oil reset, electronic parking brake, battery registration, steering angle and throttle relearn are the ones most owners use.',
+        'Newer protocols: cars built from about 2020 onward may use CAN FD or DoIP, so a scanner without them can miss newer models.',
+        'Updates: some tools include lifetime updates, others charge after the first year or two. Read the listing for the exact terms.',
+        'Security gateways: some newer cars lock advanced functions behind a manufacturer gateway that needs an authorised unlock.',
+      ],
+    },
+    {
+      heading: 'Using a scanner safely',
+      paragraphs: [
+        'Read and save the fault codes before clearing them, because clearing also wipes freeze-frame data that helps explain the fault. Follow the on-screen instructions for service resets, keep the battery charged or on a maintainer during coding, and leave ECU coding and key programming to people who understand the risks.',
+      ],
+    },
+  ],
+  carplay: [
+    {
+      heading: 'Portable screen or AI box?',
+      paragraphs: [
+        'A portable CarPlay screen mounts on the dash or windshield and adds wireless Apple CarPlay and Android Auto to almost any car, even one with no screen at all. An AI box is different: it plugs into a car that already has wired CarPlay and runs Android on the factory screen, which adds apps such as video streaming. If your car has no CarPlay, a portable screen is the simpler route.',
+      ],
+    },
+    {
+      heading: 'What to compare',
+      bullets: [
+        'Screen size and brightness: larger screens are easier to read, but check they do not block your view or vents.',
+        'Mounting: adhesive dash mounts and suction windshield mounts behave differently in heat, so check what is in the box.',
+        'Audio: portable screens usually play through the car speakers over FM, AUX or Bluetooth, and AUX gives the cleanest sound.',
+        'Cameras: many portable screens include a front dash cam, a backup camera, or both.',
+        'Compatibility: AI boxes need factory wired CarPlay. Check the maker\'s compatibility list for your car.',
+      ],
+    },
+  ],
 };

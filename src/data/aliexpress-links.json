@@ -200,6 +200,106 @@
       "sold": "700+",
       "rating": "4.9 (89 reviews)",
       "note": "Listing title: 70mai A900 Ultra Set Dash Cam 4K+4K. Confirm the chosen SKU includes the rear camera."
+    },
+    "launch-x431-pro-elite": {
+      "url": "https://www.aliexpress.com/item/1005005438834154.html",
+      "store": "LAUNCH Official Store",
+      "official": true,
+      "sold": "500+",
+      "rating": "4.9",
+      "note": "Listing title: LAUNCH X431 PRO ELITE 8 inch Car Diagnostic Tools CAN FD/DOIP ECU Coding Bi-Directional."
+    },
+    "xtool-d7-v2": {
+      "url": "https://www.aliexpress.com/item/1005005951850781.html",
+      "store": "XTOOL Official Store",
+      "official": true,
+      "sold": "201",
+      "rating": "4.7",
+      "note": "Listing title: XTOOL D7 V2.0 Car Diagnostic Tool All System Bidirectional Automotive Scanner ECU Coding 39+ Services, lifetime free updates."
+    },
+    "autel-mk900bt": {
+      "url": "https://www.aliexpress.com/item/1005006579452772.html",
+      "store": "Autel Flagship Store",
+      "official": true,
+      "sold": "337",
+      "rating": "4.8",
+      "note": "Listing title: Autel MaxiCOM MK900BT 40+ Services CAN FD DOIP. Brand flagship store."
+    },
+    "thinkcar-thinkscan-689bt": {
+      "url": "https://www.aliexpress.com/item/1005006808477505.html",
+      "store": "MUCAR Official Store",
+      "official": true,
+      "sold": "1,000+",
+      "rating": "4.8",
+      "note": "Listing title: THINKCAR THINKSCAN 689BT Global Version. Sold by MUCAR Official Store (sister brand)."
+    },
+    "launch-x431-pro3s-elite": {
+      "url": "https://www.aliexpress.com/item/1005007329286855.html",
+      "store": "LAUNCH Official Store",
+      "official": true,
+      "sold": "361",
+      "rating": "4.9",
+      "note": "Listing title: LAUNCH X431 PRO3S+ ELITE J2534 Topology Map ECU Coding."
+    },
+    "obdpeak-k9-max": {
+      "url": "https://www.aliexpress.com/item/1005012897852800.html",
+      "store": "OBDPEAK Official Store",
+      "official": true,
+      "sold": "181",
+      "rating": "4.9",
+      "note": "Listing title: OBDPEAK K9 MAX 12.3 Inch Dash Cam 4K Dual Lens Wireless Carplay & Android Auto."
+    },
+    "ruist-93-carplay-screen": {
+      "url": "https://www.aliexpress.com/item/1005012736454389.html",
+      "store": "RUIST Official Store",
+      "official": true,
+      "sold": "5",
+      "rating": "5",
+      "note": "Listing title: RUIST 9.3' Wireless Portable CarPlay Screen 4K Dash Cam 1080P Backup Camera."
+    },
+    "ottocast-p3": {
+      "url": "https://www.aliexpress.com/item/1005007337070942.html",
+      "store": "OTTOCAST Official Store",
+      "official": true,
+      "sold": "316",
+      "rating": "4.7",
+      "note": "Listing title: OTTOCAST P3 OttoAibox CarPlay AI Box. Requires factory wired CarPlay."
+    },
+    "carlinkit-ultra2": {
+      "url": "https://www.aliexpress.com/item/1005006160193975.html",
+      "store": "Carlinkit Official Store",
+      "official": true,
+      "sold": "194",
+      "rating": "4.5",
+      "note": "Listing title: 8G+128GB CarlinKit CarPlay AI Box Android 15 Ultra2. Requires factory wired CarPlay."
+    },
+    "vantrue-n4-pro-s-3ch": {
+      "url": "https://www.aliexpress.com/item/1005010016430581.html",
+      "store": "VANTRUE Official Store",
+      "official": true,
+      "note": "Same official listing as vantrue-n4-pro-s."
+    },
+    "70mai-t800-3ch": {
+      "url": "https://www.aliexpress.com/item/1005008263175301.html",
+      "store": "70mai Official Store",
+      "official": true,
+      "note": "Same official listing as 70mai-t800. Confirm the chosen SKU is the 3-channel front+rear+interior set."
+    },
+    "viofo-a329s-3ch": {
+      "url": "https://www.aliexpress.com/item/1005010180736110.html",
+      "store": "VIOFO Official Store",
+      "official": true,
+      "sold": "486",
+      "rating": "4.9",
+      "note": "Listing: 4K30 front + 2K rear + 2K cabin."
+    },
+    "ddpai-z60t": {
+      "url": "https://www.aliexpress.com/item/1005008646342989.html",
+      "store": "ddpai Official Store",
+      "official": true,
+      "sold": "900+",
+      "rating": "4.6",
+      "note": "Listing: 3CH 4K+2K+1080P."
     }
   }
 }

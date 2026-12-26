@@ -9,7 +9,7 @@ export const SITE = {
   url: 'https://www.drivetested.com',
   tagline: 'Car gear research, clearly explained',
   description:
-    'Independent, plain-English, research-based buying guides for car accessories: jump starters, tire inflators, dash cams, floor mats and more.',
+    'Research-based buying guides for car accessories and car tech: tire inflators, jump starters, dash cams, OBD2 scanners, wireless CarPlay screens and more.',
   locale: 'en_US',
   /** TODO OWNER: set up this mailbox (e.g. Namecheap Private Email or email forwarding) or change it. */
   contactEmail: 'hello@drivetested.com',
@@ -68,6 +68,18 @@ export const CATEGORIES = [
     color: '#16a34a',
     name: 'Organization',
     description: 'Trunk organizers, seat-back storage and roadside kits that keep a car tidy and ready.',
+  },
+  {
+    slug: 'obd2-scanners',
+    color: '#dc2626',
+    name: 'OBD2 Scanners',
+    description: 'Bi-directional OBD2 diagnostic scanners and code readers: full-system coverage, service resets, CAN FD and DoIP support.',
+  },
+  {
+    slug: 'carplay',
+    color: '#0ea5e9',
+    name: 'CarPlay & Android Auto',
+    description: 'Portable wireless CarPlay and Android Auto screens and AI boxes that add smartphone apps to older cars.',
   },
   {
     slug: 'vehicle-guides',

@@ -20,6 +20,7 @@ const { cat } = Astro.props;
 const articles = (await getCollection('articles', ({ data }) => data.category === cat.slug && (import.meta.env.DEV || !data.draft)))
   .sort((a, b) => +(b.data.updatedDate ?? b.data.pubDate) - +(a.data.updatedDate ?? a.data.pubDate));
 const heroPhoto = photoForCategory(cat.slug);
+const allArticles = await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft);
 const guide = CATEGORY_GUIDES[cat.slug] ?? [];
 const bannerPhoto = categoryPhoto(cat.slug, articles);
 const site = Astro.site ?? new URL(SITE.url);
@@ -80,6 +81,14 @@ const jsonLd = [
         <p class="ui-small muted">This advice is based on research: manufacturer specifications, published expert tests and owner reviews. See <a href="/how-we-research/">how we research</a>.</p>
       </section>
     )}
+    <nav class="other-hubs" aria-labelledby="other-hubs-title">
+      <h2 id="other-hubs-title">Browse other categories</h2>
+      <ul>
+        {CATEGORIES.filter((c) => c.slug !== cat.slug && allArticles.some((a) => a.data.category === c.slug)).map((c) => (
+          <li><a href={`/${c.slug}/`}>{c.name}</a></li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </BaseLayout>
 <style>
@@ -120,6 +129,14 @@ const jsonLd = [
   .grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.5rem; }
   .empty { padding: 1.5rem; margin-top: 1.5rem; max-width: var(--measure); }
   .empty p { margin: 0 0 0.5rem; }
+  .other-hubs { margin-top: 2.5rem; }
+  .other-hubs h2 { font-size: 1.2rem; }
+  .other-hubs ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .other-hubs a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 0.95rem;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    font-family: var(--font-head); font-weight: 650; font-size: 0.95rem; text-decoration: none;
+  }
   .hub-guide { max-width: var(--measure); margin: 2.5rem 0 1rem; }
   .hub-guide h2 { margin-top: 1.75rem; }
   @media (min-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } }
